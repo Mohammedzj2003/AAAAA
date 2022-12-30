@@ -12,18 +12,18 @@ import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.CompoundButton;
-import android.widget.Toast;
 
 import com.example.aaaaa.RoomDatabase.MyViewModel;
 import com.example.aaaaa.databinding.ActivitySettingBinding;
 import com.example.aaaaa.Other.MyJobService;
-import com.example.aaaaa.shard.Shardpref;
 
 public class SettingActivity extends AppCompatActivity {
    ActivitySettingBinding binding;
     JobInfo info;
     JobScheduler scheduler;
     MediaPlayer player;
+    public static final int CHANNEL_ID = 101;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -34,7 +34,6 @@ public class SettingActivity extends AppCompatActivity {
         SharedPreferences.Editor editor = sharedPref.edit();
 
 
-        MyViewModel myViewModel = new ViewModelProvider(this).get(MyViewModel.class);
 
         binding.nameTv.setText(sharedPref.getString("username",binding.nameTv.getText().toString()));
 
@@ -43,26 +42,21 @@ public class SettingActivity extends AppCompatActivity {
 
 
 
-        player = MediaPlayer.create(this, R.raw.phone);
 
         binding.notifSw.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
-                if (b == true) {
-                    ComponentName componentName = new ComponentName(getBaseContext(), MyJobService.class);
-                    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
-                        info = new JobInfo.Builder(101, componentName)
-                                .setPeriodic(60 * 60 * 1000, 5 * 60 * 100)
-                                .build();
-
-                    }
-                    JobScheduler scheduler =
-                            (JobScheduler) getSystemService(JOB_SCHEDULER_SERVICE);
+                if (binding.notifSw.isChecked()) {
+                    ComponentName componentName =
+                            new ComponentName(getBaseContext(), MyJobService.class);
+                    info = new JobInfo.Builder(CHANNEL_ID, componentName)
+                            .setMinimumLatency(5000)
+                            .build();
+                    scheduler = (JobScheduler) getSystemService(JOB_SCHEDULER_SERVICE);
                     scheduler.schedule(info);
                 } else {
-                    scheduler.cancel(101);
-                    Toast.makeText(SettingActivity.this, "تم ايقاف الأشعارات", Toast.LENGTH_SHORT).show();
-
+                    JobScheduler scheduler = (JobScheduler) getSystemService(JOB_SCHEDULER_SERVICE);
+                    scheduler.cancel(CHANNEL_ID);
                 }
             }
         });
@@ -78,31 +72,16 @@ public class SettingActivity extends AppCompatActivity {
         binding.muscSw.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
-                if (b == true){
-                    Shardpref.getInstance().SetSound(b);
-                    MediaPlayer mediaPlayer = MediaPlayer.create(getBaseContext(), R.raw.phone);
-                    mediaPlayer.start();
-                }else {
-                    Shardpref.getInstance().SetSound(b);
-                    MediaPlayer mediaPlayer = MediaPlayer.create(getBaseContext(), R.raw.phone);
-                    mediaPlayer.stop();
-                    mediaPlayer.release();
+                if (b == true) {
+                    player = MediaPlayer.create(getApplicationContext(), R.raw.phone);
+                    player.start();
+                } else {
+                    player.stop();
                 }
             }
-        });
 
-        binding.muscSw.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (binding.muscSw.isChecked() == true) {
+    });
 
-
-
-                } else if (binding.muscSw.isChecked() == false) {
-
-                }
-            }
-        });
 
 
         binding.backIv.setOnClickListener(new View.OnClickListener() {
@@ -131,4 +110,6 @@ public class SettingActivity extends AppCompatActivity {
 
 
     }
+
+
 }

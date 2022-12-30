@@ -3,7 +3,12 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="..\:/Users/al/AndroidStudioProjects/AAAAA/app/src/main/res/drawable/dddd.xml" value="0.1945" />
+        <entry key="..\:/Users/al/AndroidStudioProjects/AAAAA/app/src/main/res/drawable/ic_back.xml" value="0.1945" />
+        <entry key="..\:/Users/al/AndroidStudioProjects/AAAAA/app/src/main/res/drawable/ic_baseline_edit_calendar_24.xml" value="0.1945" />
+        <entry key="..\:/Users/al/AndroidStudioProjects/AAAAA/app/src/main/res/drawable/ic_baseline_navigate_before_24.xml" value="0.1945" />
         <entry key="..\:/Users/al/AndroidStudioProjects/AAAAA/app/src/main/res/drawable/ic_baseline_play_arrow_24.xml" value="0.1045" />
+        <entry key="..\:/Users/al/AndroidStudioProjects/AAAAA/app/src/main/res/drawable/skipes.xml" value="0.1945" />
         <entry key="..\:/Users/al/AndroidStudioProjects/AAAAA/app/src/main/res/layout/activity_edit_prof.xml" value="0.17074275362318841" />
         <entry key="..\:/Users/al/AndroidStudioProjects/AAAAA/app/src/main/res/layout/activity_level.xml" value="0.17074275362318841" />
         <entry key="..\:/Users/al/AndroidStudioProjects/AAAAA/app/src/main/res/layout/activity_main.xml" value="0.1" />

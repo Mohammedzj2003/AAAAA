@@ -19,11 +19,18 @@ public class LevelActivity extends AppCompatActivity {
   ActivityLevelBinding binding;
     ArrayList<Fragment> fragments;
     TabAdapter adapter;
+    private static final long START_TIME_IN_MILLIS = 600000;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityLevelBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+
+
+
+
 
 
         Questions questions = new Questions();
@@ -47,7 +54,6 @@ public class LevelActivity extends AppCompatActivity {
 
         } else if (questions.getPattern_id() == PatternName.PatternText) {
             Q3Fragment.newInstance(id, title, true_answer, hint, points, duration);
-
 
         }
 

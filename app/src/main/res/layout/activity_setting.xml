@@ -34,6 +34,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="17dp"
             android:text="User1235"
+            android:textColor="#515151"
             android:textSize="20sp"
             app:layout_constraintEnd_toEndOf="@+id/imageView8"
             app:layout_constraintHorizontal_bias="0.416"
@@ -83,6 +84,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="156dp"
             android:layout_marginEnd="32dp"
+            android:textColor="#515151"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/spes" />
@@ -93,6 +95,8 @@
             android:layout_height="wrap_content"
             android:text="كتم/تفعيل الصوت"
             android:textSize="20sp"
+            android:textColor="#515151"
+
             app:layout_constraintBottom_toBottomOf="@+id/muscSw"
             app:layout_constraintEnd_toStartOf="@+id/muscSw"
             app:layout_constraintHorizontal_bias="0.158"
@@ -106,6 +110,8 @@
             android:layout_height="wrap_content"
             android:text="كتم/تفعيل الأ شعارات"
             android:textSize="20sp"
+            android:textColor="#515151"
+
             app:layout_constraintBottom_toBottomOf="@+id/notifSw"
             app:layout_constraintEnd_toStartOf="@+id/notifSw"
             app:layout_constraintHorizontal_bias="0.182"
@@ -140,6 +146,7 @@
             android:id="@+id/imageView3"
             android:layout_width="30dp"
             android:layout_height="30dp"
+            android:textColor="#515151"
             app:layout_constraintBottom_toBottomOf="@+id/button"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.841"

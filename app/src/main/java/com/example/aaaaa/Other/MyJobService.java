@@ -2,14 +2,17 @@ package com.example.aaaaa.Other;
 
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.app.job.JobParameters;
 import android.app.job.JobService;
+import android.content.Intent;
 import android.os.Build;
 
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 
 import com.example.aaaaa.R;
+import com.example.aaaaa.SplashScreener;
 
 public class MyJobService extends JobService {
 
@@ -18,35 +21,45 @@ public class MyJobService extends JobService {
 
     @Override
     public boolean onStartJob(JobParameters jobParameters) {
-        NotificationChannel channel = null;
+
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-             channel = new NotificationChannel
-                    (CHANNEL_ID, "channel name", NotificationManager.IMPORTANCE_DEFAULT);
+            NotificationChannel channel = new NotificationChannel
+                    (CHANNEL_ID, "channelName", NotificationManager.IMPORTANCE_DEFAULT);
+            //TODO: NotificationManager التشنيل لازم نعرف system عشان يشوف
             NotificationManager manager = getSystemService(NotificationManager.class);
             manager.createNotificationChannel(channel);
-
-
         }
-        NotificationCompat.Builder builder = new NotificationCompat.Builder
-                (getBaseContext(), CHANNEL_ID);
+        Intent intent = new Intent(getBaseContext(), SplashScreener.class);
+        PendingIntent pi = PendingIntent.getActivity(getBaseContext()
+                , 0, intent, PendingIntent.FLAG_IMMUTABLE);
 
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(getBaseContext(), CHANNEL_ID);
         builder.setSmallIcon(R.drawable.hello);
-        builder.setContentText("لنبدء التفكير");
+        builder.setContentTitle("هيا نلعب");
+        builder.setContentText("دعنا نفكر قليلا");
+        builder.setPriority(NotificationCompat.PRIORITY_DEFAULT);
+        builder.addAction(R.drawable.hello, "Go", pi);
 
-
-
-        NotificationManagerCompat managerCompat =
-                NotificationManagerCompat.from(getBaseContext());
-
+        NotificationManagerCompat managerCompat = NotificationManagerCompat.from(getBaseContext());
         managerCompat.notify(1, builder.build());
 
 
-
-        return false;
+        return true;
     }
+
+
+
+
+
+
 
     @Override
     public boolean onStopJob(JobParameters jobParameters) {
         return false;
     }
+
 }
+
+
+
