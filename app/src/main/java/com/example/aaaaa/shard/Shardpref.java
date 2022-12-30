@@ -3,8 +3,6 @@ package com.example.aaaaa.shard;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-import com.example.aaaaa.app.AppControllers;
-
 
 public class Shardpref {
 

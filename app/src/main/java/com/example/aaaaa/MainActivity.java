@@ -41,18 +41,16 @@ public class MainActivity extends AppCompatActivity {
         binding.startFL.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                startActivity(new Intent(MainActivity.this,StartActivity.class));
+                startActivity(new Intent(MainActivity.this, StartActivity.class));
             }
         });
-
-
 
 
         binding.settingFL.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
 
-                startActivity(new Intent(MainActivity.this,SettingActivity.class));
+                startActivity(new Intent(MainActivity.this, SettingActivity.class));
 
             }
         });
@@ -61,38 +59,20 @@ public class MainActivity extends AppCompatActivity {
         binding.exitBut.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                AlertDialog.Builder builder = new AlertDialog.Builder(getBaseContext());
-                builder.setMessage("dialog_start_game")
-                        .setPositiveButton("Exit", new DialogInterface.OnClickListener() {
-                            public void onClick(DialogInterface dialog, int id) {
-                                finish();
-                            }
-                        })
-                        .setNegativeButton("cancel", new DialogInterface.OnClickListener() {
-                            public void onClick(DialogInterface dialog, int id) {
-                                // User cancelled the dialog
-
-                            }
-                        });
 
             }
         });
-
-
-
     }
     public String loadJSONFromAsset() {
         String json;
 
         try {
-            InputStream is = getBaseContext().getAssets().open("puzzleGameData.json"); //تقوم بجلب ملف الجيسن
-            int size = is.available(); //بتجبلك البايتات فيه كم حجمها
+            InputStream is = getBaseContext().getAssets().open("puzzleGameData.json");
+            int size = is.available();
             byte[] buffer = new byte[size];
-            //Stream :  assets  فتح قناه ما بين الكلاس الخاص فيا وما بين ملف ال
-
             is.read(buffer);
             is.close();
-            json = new String(buffer, StandardCharsets.UTF_8); // convert byte to String
+            json = new String(buffer, StandardCharsets.UTF_8);
         } catch (IOException e) {
             e.printStackTrace();
             return null;

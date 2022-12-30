@@ -41,10 +41,7 @@ public class SettingActivity extends AppCompatActivity {
 
 
 
-//        if (Shardpref.getInstance().GetSound() == true)
-//            binding.muscSw.setChecked(true);
-//        else
-//            binding.muscSw.setChecked(false);
+
 
         player = MediaPlayer.create(this, R.raw.phone);
 
