@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AAAAA</string>
+    <string name="start">أبدا</string>
+    <string name="settings">الأعدادات</string>
+    <string name="Exit">خروج</string>
+
+
+    <string-array name="CountryArray">
+        <item>الدولة</item>
+        <item>فلسطين</item>
+        <item>الكويت</item>
+        <item>لبنان</item>
+        <item>قطر</item>
+        <item>سيراليون</item>
+        <item>المملكة العربية السعودية</item>
+        <item>تونس</item>
+        <item>الجزائر</item>
+        <item>الأردن</item>
+        <item>فرنسا</item>
+        <item>ألمانيا</item>
+        <item>المغرب</item>
+        <item>السودان</item>
+        <item>الصومال</item>
+        <item>سوريا</item>
+        <item>اليمن</item>
+    </string-array>
+</resources>
