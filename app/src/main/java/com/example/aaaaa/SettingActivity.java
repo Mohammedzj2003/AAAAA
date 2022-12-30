@@ -14,8 +14,11 @@ import android.view.View;
 import android.widget.CompoundButton;
 
 import com.example.aaaaa.RoomDatabase.MyViewModel;
+import com.example.aaaaa.RoomDatabase.Questions;
 import com.example.aaaaa.databinding.ActivitySettingBinding;
 import com.example.aaaaa.Other.MyJobService;
+
+import java.util.List;
 
 public class SettingActivity extends AppCompatActivity {
    ActivitySettingBinding binding;
@@ -23,7 +26,9 @@ public class SettingActivity extends AppCompatActivity {
     JobScheduler scheduler;
     MediaPlayer player;
     public static final int CHANNEL_ID = 101;
+    List<Questions>questions1;
 
+    MyViewModel myViewModel;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -34,8 +39,15 @@ public class SettingActivity extends AppCompatActivity {
         SharedPreferences.Editor editor = sharedPref.edit();
 
 
+        myViewModel = new ViewModelProvider(this).get(MyViewModel.class);
+
+        Questions questions = new  Questions();
+                 int points = questions.getPoints();
+                 int pattern_id = questions.getPattern_id();
+
 
         binding.nameTv.setText(sharedPref.getString("username",binding.nameTv.getText().toString()));
+
 
 
 
@@ -102,6 +114,9 @@ public class SettingActivity extends AppCompatActivity {
         binding.button.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+
+                myViewModel.deleteQuestions(questions1.remove(points));
+                myViewModel.deleteQuestions(questions1.remove(pattern_id));
 
 
 
