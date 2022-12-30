@@ -3,7 +3,10 @@ package com.example.aaaaa;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.os.Bundle;
+import android.view.View;
 
 import com.example.aaaaa.Other.TabAdapter;
 import com.example.aaaaa.RoomDatabase.Questions;
@@ -62,7 +65,34 @@ public class LevelActivity extends AppCompatActivity {
         binding.VP.setCurrentItem(0,true);
 
 
+binding.skipBt.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View view) {
+        AlertDialog.Builder alertDialog2 = new AlertDialog.Builder(
+                LevelActivity.this);
+        alertDialog2.setTitle("تخطي");
 
+        alertDialog2.setMessage("هل انت متأكد من صرف 5 نقاط؟");
+
+        alertDialog2.setPositiveButton("نعم",
+                new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) {
+
+                    }
+                });
+        alertDialog2.setNegativeButton("لا",
+                new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) {
+
+                        dialog.cancel();
+                    }
+                });
+
+        alertDialog2.show();
+
+
+    }
+});
 
 
     }

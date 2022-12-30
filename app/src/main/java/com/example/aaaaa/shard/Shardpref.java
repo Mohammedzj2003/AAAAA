@@ -21,10 +21,7 @@ public class Shardpref {
         return instance;
     }
 
-    private Shardpref() {
-        sharedPreferences = AppControllers
-                .getInstance().getSharedPreferences("mode", Context.MODE_PRIVATE);
-    }
+
 
 
 

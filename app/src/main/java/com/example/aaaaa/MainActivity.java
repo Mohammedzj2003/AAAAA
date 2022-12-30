@@ -59,6 +59,29 @@ public class MainActivity extends AppCompatActivity {
         binding.exitBut.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                AlertDialog.Builder alertDialog2 = new AlertDialog.Builder(
+                        MainActivity.this);
+
+                alertDialog2.setTitle("الخروج");
+
+                alertDialog2.setMessage("هل انت متأكد من الخروج؟");
+
+                alertDialog2.setPositiveButton("نعم",
+                        new DialogInterface.OnClickListener() {
+                            public void onClick(DialogInterface dialog, int which) {
+                                finish();
+                            }
+                        });
+                alertDialog2.setNegativeButton("لا",
+                        new DialogInterface.OnClickListener() {
+                            public void onClick(DialogInterface dialog, int which) {
+
+                                dialog.cancel();
+                            }
+                        });
+
+                alertDialog2.show();
+
 
             }
         });
