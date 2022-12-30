@@ -25,6 +25,7 @@ public class LevelActivity extends AppCompatActivity {
         binding = ActivityLevelBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+
         Questions questions = new Questions();
         int id = questions.getId_forDatabase();
         String title = questions.getTitle();
@@ -40,16 +41,15 @@ public class LevelActivity extends AppCompatActivity {
 
 
         if (pattern_id == PatternName.PatternTrueOrFalse) {
-             Q1Fragment.newInstance(id, title, true_answer, hint, points, duration);
+            Q1Fragment.newInstance(id, title, true_answer, hint, points, duration);
         } else if (questions.getPattern_id() == PatternName.PatternChoose) {
-             Q2Fragment.newInstance(id, title, answer_1, answer_2, answer_3, answer_4, true_answer, hint, points, duration);
+            Q2Fragment.newInstance(id, title, answer_1, answer_2, answer_3, answer_4, true_answer, hint, points, duration);
 
         } else if (questions.getPattern_id() == PatternName.PatternText) {
-             Q3Fragment.newInstance(id, title, true_answer, hint, points, duration);
+            Q3Fragment.newInstance(id, title, true_answer, hint, points, duration);
 
 
         }
-
 
         fragments = new ArrayList<>();
 
@@ -63,6 +63,7 @@ public class LevelActivity extends AppCompatActivity {
 
 
         binding.VP.setCurrentItem(0,true);
+        binding.VP.setUserInputEnabled(false);
 
 
 binding.skipBt.setOnClickListener(new View.OnClickListener() {
@@ -70,6 +71,7 @@ binding.skipBt.setOnClickListener(new View.OnClickListener() {
     public void onClick(View view) {
         AlertDialog.Builder alertDialog2 = new AlertDialog.Builder(
                 LevelActivity.this);
+
         alertDialog2.setTitle("تخطي");
 
         alertDialog2.setMessage("هل انت متأكد من صرف 5 نقاط؟");
@@ -77,7 +79,7 @@ binding.skipBt.setOnClickListener(new View.OnClickListener() {
         alertDialog2.setPositiveButton("نعم",
                 new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int which) {
-
+                        finish();
                     }
                 });
         alertDialog2.setNegativeButton("لا",
@@ -95,13 +97,11 @@ binding.skipBt.setOnClickListener(new View.OnClickListener() {
 });
 
 
-    }
 
 
 
-    public Fragment createFragment(int position) {
 
-        return null;
+
 
     }
 }

@@ -6,6 +6,11 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
 
 
+import com.example.aaaaa.Q1Fragment;
+import com.example.aaaaa.Q2Fragment;
+import com.example.aaaaa.Q3Fragment;
+import com.example.aaaaa.RoomDatabase.Questions;
+import com.example.aaaaa.app.PatternName;
 
 import java.util.ArrayList;
 
